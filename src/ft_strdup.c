@@ -1,31 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strlcpy.c                                       :+:      :+:    :+:   */
+/*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/23 13:20:59 by mofouzi           #+#    #+#             */
-/*   Updated: 2024/10/30 16:11:05 by mofouzi          ###   ########.fr       */
+/*   Created: 2024/10/29 16:50:37 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/19 10:33:10 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../includes/cub3d.h"
 
-size_t	ft_strlcpy(char *dest, const char *src, size_t size)
+char	*ft_strdup(const char *s1)
 {
+	char	*p;
 	size_t	i;
-	size_t	src_len;
 
-	src_len = ft_strlen(src);
-	if (size == 0)
-		return (src_len);
+	p = (char *)malloc((ft_strlen(s1) + 1) * sizeof(char));
 	i = 0;
-	while (i < size - 1 && src[i] != '\0')
+	if (p == NULL)
+		return (NULL);
+	while (s1[i])
 	{
-		dest[i] = src[i];
+		p[i] = s1[i];
 		i++;
 	}
-	dest[i] = '\0';
-	return (src_len);
+	p[i] = '\0';
+	return (p);
 }

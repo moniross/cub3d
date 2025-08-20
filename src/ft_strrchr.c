@@ -1,31 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strchr.c                                        :+:      :+:    :+:   */
+/*   ft_strrchr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/24 10:07:33 by mofouzi           #+#    #+#             */
-/*   Updated: 2024/10/30 15:42:32 by mofouzi          ###   ########.fr       */
+/*   Created: 2024/10/29 08:39:24 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/19 10:51:03 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../includes/cub3d.h"
 
-char	*ft_strchr(const char *s, int c)
+char	*ft_strrchr(const char *s, int c)
 {
-	int				i;
-	unsigned char	ch;
+	size_t	i;
 
-	ch = (unsigned char)c;
-	i = 0;
-	while (s[i] != '\0')
-	{
-		if (s[i] == ch)
-			return ((char *)&s[i]);
-		i++;
-	}
-	if (s[i] == ch)
+	i = ft_strlen(s);
+	if ((char )c == '\0')
 		return ((char *)&s[i]);
+	while (i > 0)
+	{
+		if (s[i] == (char )c)
+			return ((char *)&s[i]);
+		i--;
+	}
+	if (s[0] == (char )c)
+		return ((char *)&s[0]);
 	return (NULL);
 }

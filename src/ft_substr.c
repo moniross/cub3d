@@ -3,37 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/25 13:44:25 by mofouzi           #+#    #+#             */
-/*   Updated: 2024/11/09 15:26:54 by mofouzi          ###   ########.fr       */
+/*   Created: 2024/10/31 10:01:28 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/20 10:12:07 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../includes/cub3d.h"
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char	*sub_str;
-	size_t	s_len;
+	size_t	i;
+	size_t	lens;
+	char	*sub;
 
-	if (s == NULL)
+	if (!s)
 		return (NULL);
-	s_len = ft_strlen(s);
-	if (start >= s_len)
+	lens = ft_strlen(s);
+	if (start >= lens)
+		return (ft_strdup(""));
+	if (len > lens - start)
+		len = lens - start;
+	sub = (char *)malloc((len + 1) * sizeof(char));
+	if (!sub)
+		return (NULL);
+	i = 0;
+	while (len > i && s[start + i])
 	{
-		sub_str = malloc(1);
-		if (sub_str == NULL)
-			return (NULL);
-		sub_str[0] = '\0';
-		return (sub_str);
+		sub[i] = s[start + i];
+		i++;
 	}
-	if (s_len - start < len)
-		len = s_len - start;
-	sub_str = malloc((len + 1) * sizeof(char));
-	if (!sub_str)
-		return (NULL);
-	ft_memcpy(sub_str, (void *)s + start, len);
-	sub_str[len] = '\0';
-	return (sub_str);
+	sub[i] = '\0';
+	return (sub);
 }

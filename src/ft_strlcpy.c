@@ -1,27 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_striteri.c                                      :+:      :+:    :+:   */
+/*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/29 11:23:41 by mofouzi           #+#    #+#             */
-/*   Updated: 2024/10/29 11:59:50 by mofouzi          ###   ########.fr       */
+/*   Created: 2024/10/28 15:56:39 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/19 10:31:35 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../includes/cub3d.h"
 
-void	ft_striteri(char *s, void (*f)(unsigned int, char*))
+size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
-	unsigned int	i;
+	size_t	i;
+	size_t	lens;
 
-	if (!s || !f)
-		return ;
+	lens = ft_strlen(src);
+	if (dstsize == 0)
+		return (lens);
 	i = 0;
-	while (s[i] != '\0')
+	while (src[i] && i + 1 < dstsize)
 	{
-		f(i, &s[i]);
+		dst[i] = src[i];
 		i++;
 	}
+	dst[i] = '\0';
+	return (lens);
 }

@@ -1,24 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstiter_bonus.c                                 :+:      :+:    :+:   */
+/*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/02 10:40:35 by mofouzi           #+#    #+#             */
-/*   Updated: 2024/11/03 11:29:08 by mofouzi          ###   ########.fr       */
+/*   Created: 2024/10/29 09:29:27 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/19 10:20:41 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../includes/cub3d.h"
 
-void	ft_lstiter(t_list *lst, void (*f)(void *))
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	if (!lst || !f)
-		return ;
-	while (lst)
+	size_t	i;
+
+	if (n == 0)
+		return (0);
+	i = 0;
+	while (i < n - 1 && s1[i] && s2[i] && s1[i] == s2[i])
 	{
-		f(lst->content);
-		lst = lst->next;
+		i++;
 	}
+	return ((unsigned char)s1[i] - (unsigned char )s2[i]);
 }

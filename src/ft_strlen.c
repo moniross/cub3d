@@ -1,27 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_bzero.c                                         :+:      :+:    :+:   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/22 20:57:29 by mofouzi           #+#    #+#             */
-/*   Updated: 2024/11/06 22:00:14 by mofouzi          ###   ########.fr       */
+/*   Created: 2024/10/28 09:13:47 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/19 10:20:31 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../includes/cub3d.h"
 
-void	ft_bzero(void *str, size_t nb)
+size_t	ft_strlen(const char *s)
 {
-	size_t			i;
-	unsigned char	*ptr;
+	size_t	i;
 
-	ptr = (unsigned char *)str;
 	i = 0;
-	while (i < nb)
-	{
-		ptr[i] = 0;
+	while (s[i])
 		i++;
-	}
+	return (i);
 }

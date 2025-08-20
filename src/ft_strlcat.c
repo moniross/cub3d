@@ -3,33 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcat.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/23 16:58:37 by mofouzi           #+#    #+#             */
-/*   Updated: 2024/11/07 15:56:20 by mofouzi          ###   ########.fr       */
+/*   Created: 2024/10/28 15:27:52 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/19 10:33:06 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../includes/cub3d.h"
 
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 {
 	size_t	i;
-	size_t	dest_len;
-	size_t	src_len;
+	size_t	lend;
+	size_t	lens;
 
-	src_len = ft_strlen(src);
-	if (dst == NULL && dstsize == 0)
-		return (src_len);
-	dest_len = ft_strlen(dst);
-	if (dstsize <= dest_len)
-		return (src_len + dstsize);
+	lens = ft_strlen(src);
+	if (dstsize == 0)
+		return (lens);
+	lend = ft_strlen(dst);
+	if (dstsize <= lend)
+		return (dstsize + lens);
 	i = 0;
-	while ((dest_len + i < dstsize - 1) && src[i] != '\0')
+	while (src[i] && i + lend + 1 < dstsize)
 	{
-		dst[dest_len + i] = src[i];
+		dst[lend + i] = src[i];
 		i++;
 	}
-	dst[dest_len + i] = '\0';
-	return (dest_len + src_len);
+	dst[lend + i] = '\0';
+	return (lend + lens);
 }

@@ -1,31 +1,24 @@
 NAME = cub3D
-SRC = src/main.c
+SRC = src/main.c src/ft_strncmp.c src/ft_strlen.c src/parser.c src/get_next_line.c src/ft_strrchr.c \
+src/ft_strdup.c src/ft_strlcat.c  src/ft_strlcpy.c src/ft_strjoin.c src/ft_substr.c src/parse_file_configue.c
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
-LDFLAGS = -lmlx -framework OpenGL -framework AppKit
-LIBFT_DIR = libft
-LIBFT = $(LIBFT_DIR)/libft.a
-LIBFT_HEADER = $(LIBFT_DIR)/libft.h
+FLAGS = -Wall -Wextra -Werror -g
 
 all: $(NAME)
 
-$(NAME): $(OBJ) $(MLX_LIB) $(LIBFT)
-	cc $(CFLAGS) $(OBJ) $(LIBFT) $(LDFLAGS) -o $(NAME)
+$(NAME): $(OBJ)
+	cc $(FLAGS) $(OBJ) -o $(NAME)
 
-$(LIBFT): libft
-	@make -C $(LIBFT_DIR)
-
-%.o: %.c $(HEADER) $(LIBFT) $(LIBFT_HEADER)
-	cc $(CFLAGS) -c $< -o $@
+%.o: %.c $(HEADER)
+	cc $(FLAGS) -c $< -o $@
 
 clean:
 	rm -rf $(OBJ)
-	@make -C $(LIBFT_DIR) clean
 
 fclean: clean
 	rm -rf $(NAME)
-	@make -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re libft
+.PHONY: all clean fclean re
