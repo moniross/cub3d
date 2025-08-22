@@ -6,18 +6,17 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:23:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/20 11:29:02 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/22 15:28:53 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
 
-
-char *get_textures_path(char *line, int start)
+char	*get_textures_path(char *line, int start)
 {
-	int end;
-	int i;
-	char *path;
+	int		end;
+	int		i;
+	char	*path;
 
 	while (line[start] && (line[start] == '\t' || line[start] == ' ' ))
 		start++;
@@ -26,48 +25,79 @@ char *get_textures_path(char *line, int start)
 		end++;
 	path = malloc(sizeof(char ) * (end - start + 1));
 	i = 0;
-	while (line[start] && (line[start] != ' ' && line[start] != '\t' && line[start] != '\n'))
+	while (line[start] && (line[start] != ' ' && \
+line[start] != '\t' && line[start] != '\n'))
 		path[i++] = line[start++];
 	path[i] = '\0';
 	while (line[start] && (line[start] == '\t' || line[start] == ' ' ))
 		start++;
 	if (line[start] && line[start] != '\n')
 	{
-		free(line);
+		free(path);
 		path = NULL;
 	}
-	if (check_ext(path, ".xpm") == 1)
-		return ( printf("Error\n"), printf("%s", path), exit(1), NULL);
+	if (path && check_ext(path, ".xpm") == 1)
+		return (printf("Error\n"), exit(1), NULL);
 	return (path);
 }
 
-int	file_textures(t_textures *textures, char **file, int i, int j)
+void	updat_testures(int *count, char **textures, char *line, int j)
 {
-	while (file[i][j] == '\n' || file[i][j] == '\t' || file[i][j] == ' ')
+	if (textures)
+	{
+		free(*textures);
+		*textures = get_textures_path(line, j);
+		(*count)++;
+	}
+}
+
+int	file_textures(t_textures *textures, char *line, int j)
+{
+	while (line[j] == '\n' || line[j] == '\t' || line[j] == ' ')
 		j++;
-	if (file[i][j] == 'N' && file[i][j + 1] == 'O' && !(textures->north))
-		textures->north = get_textures_path(file[i], j + 2);
-	else if (file[i][j] == 'S' && file[i][j + 1] == 'O' && !(textures->south))
-		textures->south = get_textures_path(file[i], j + 2);
-	else if (file[i][j] == 'W' && file[i][j + 1] == 'E' && !(textures->west))
-		textures->west = get_textures_path(file[i], j + 2);
-	else if (file[i][j] == 'E' && file[i][j + 1] == 'A' && !(textures->east))
-		textures->east = get_textures_path(file[i], j + 2);
+	if (line[j] == 'N' && line[j + 1] == 'O' )
+		updat_testures(&(textures->n_north), &(textures->north), line, j + 2);
+	else if (line[j] == 'S' && line[j + 1] == 'O')
+		updat_testures(&(textures->n_south), &(textures->south), line, j + 2);
+	else if (line[j] == 'W' && line[j + 1] == 'E')
+		updat_testures(&(textures->n_west), &(textures->west), line, j + 2);
+	else if (line[j] == 'E' && line[j + 1] == 'A')
+		updat_testures(&(textures->n_east), &(textures->east), line, j + 2);
 	else
-	 	return (1);
+		return (1);
+	return (0);
+}
+
+int	check_error(t_game *game)
+{
+	if (game->textures->east == NULL || game->textures->west == NULL || \
+game->textures->north == NULL || game->textures->south == NULL)
+		return (printf("Error\n"), 1);
+	if ((game->textures->n_north != 1) || (game->textures->n_south != 1) || \
+(game->textures->n_west != 1) || (game->textures->n_east != 1))
+		return (printf("Error\n"), 1);
+	if (!game->textures->ceiling || game->textures->n_ceiling != 1)
+		return (printf("Error\n"), 1);
+	if (!game->textures->floor || game->textures->n_floor != 1)
+		return (printf("Error\n"), 1);
 	return (0);
 }
 
 int	parse_textures(t_game *game)
 {
 	int	i;
-	
+
 	i = 0;
 	while (game->file[i])
 	{
-		if (file_textures(game->textures, game->file, i, 0) == 0)
+		if (file_textures(game->textures, game->file[i], 0) == 0)
 			i++;
-		
+		else if (get_rgb_number(game->textures, game->file[i], 0) == 0)
+			i++;
+		else
+			i++;
 	}
+	if (check_error(game))
+		return (1);
 	return (0);
 }

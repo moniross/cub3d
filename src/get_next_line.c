@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 10:10:48 by aelbouz           #+#    #+#             */
-/*   Updated: 2025/08/19 11:02:25 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/08/22 11:55:51 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ char	*get_next_line(int fd)
 	ssize_t		r_size;
 
 	if (fd < 0 || BUFFER_SIZE <= 0 || BUFFER_SIZE > INT_MAX \
-		|| read(fd, NULL, 0) < 0)
+|| read(fd, NULL, 0) < 0)
 		return (free (str), str = NULL, NULL);
 	while (!ft_strchr(str, '\n'))
 	{

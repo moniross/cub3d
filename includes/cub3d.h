@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/20 14:15:48 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/22 15:29:08 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,23 @@ typedef struct s_textures
 	char			*south;
 	char			*west;
 	char			*east;
+	int				n_north;
+	int				n_south;
+	int				n_west;
+	int				n_east;
+	int				*floor;
+	int				*ceiling;
+	int				n_floor;
+	int				n_ceiling;
+	char			**map;
 }	t_textures;
 
 typedef struct s_game
 {
-	t_textures *textures;
-	char	**map;
-	char	**file;
-	int		floor_color;
-    int		ceiling_color;
+	t_textures	*textures;
+	char		**file;
+	int			floor_color;
+	int			ceiling_color;
 }	t_game;
 
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
@@ -52,9 +60,15 @@ char	*ft_strrchr(const char *s, int c);
 char	*ft_strdup(const char *s1);
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize);
 char	*ft_strjoin(char const *s1, char const *s2);
-int	check_ext(char *file_path, char *ext);
-t_game *init_game();
+int		check_ext(char *file_path, char *ext);
+t_game	*init_game(void);
 char	**read_file(char *filename, int i);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		parse_textures(t_game *game);
+char	**ft_split(char const *s, char c);
+int		ft_atoi(const char *str);
+void	free_map(char **map, int j);
+void	free_game(t_game *game);
+int		get_rgb_number(t_textures *textures, char *line, int j);
+char	*ft_strchr(const char *s, int c);
 #endif

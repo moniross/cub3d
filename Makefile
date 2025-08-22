@@ -1,9 +1,10 @@
 NAME = cub3D
 SRC = src/main.c src/ft_strncmp.c src/ft_strlen.c src/parser.c src/get_next_line.c src/ft_strrchr.c \
-src/ft_strdup.c src/ft_strlcat.c  src/ft_strlcpy.c src/ft_strjoin.c src/ft_substr.c src/parse_file_configue.c
+src/ft_strdup.c src/ft_strlcat.c  src/ft_strlcpy.c src/ft_strjoin.c src/ft_substr.c src/parse_file_configue.c\
+src/ft_atoi.c src/ft_split.c src/init_struct.c src/parse_rgb.c
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
-FLAGS = -Wall -Wextra -Werror -g
+FLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
 
 all: $(NAME)
 
