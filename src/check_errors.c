@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:00:58 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/26 10:09:13 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 11:06:46 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,8 @@ int	is_map_valide(t_game *game)
 	if (cheek_elem(game->map->map) == 1)
 		return (1);
 	if (is_map_at_end(game) == 1)
+		return (1);
+	if (cheek_spaces(game) == 1)
 		return (1);
 	return (0);
 }

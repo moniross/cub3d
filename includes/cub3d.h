@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/26 10:05:13 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 10:42:33 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,4 +97,5 @@ int		creat_map(t_game *game, int *i, int j);
 int		count_row(char *line);
 int		is_map_valide(t_game *game);
 void	pos_player(t_game *game);
+int		cheek_spaces(t_game *game);
 #endif

@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:03:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/26 10:10:51 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 11:23:08 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,4 +63,43 @@ void	pos_player(t_game *game)
 		}
 		i++;
 	}
+}
+
+int	cheek_spaces_1(char **map, int i, int j, int width, int l)
+{
+	if (i < l - 1 && map[i + 1][j] && map[i + 1][j] != '1' && map[i + 1][j] != ' ')
+		return (1);
+	if (i > 0 && map[i - 1][j] && map[i - 1][j] != '1' && map[i - 1][j] != ' ')
+		return (1);
+	if (j < width - 1 && map[i][j + 1] && map[i][j + 1] != '1' && map[i][j + 1] != ' ')
+		return (1);
+	if (j > 0 && map[i][j - 1] && map[i][j - 1] != '1' && map[i][j - 1] != ' ')
+		return (1);
+	return (0);
+}
+
+
+int	cheek_spaces(t_game *game)
+{
+	int	i;
+	int	j;
+	int	width;
+
+	i = 0;
+	while (game->map->map[i])
+	{
+		j = 0;
+		width = count_row(game->map->map[i]);
+		while (game->map->map[i][j])
+		{
+			if (game->map->map[i][j] == ' ')
+			{
+				if (cheek_spaces_1(game->map->map, i, j, width , game->map->height_map) == 1)
+					return (1);
+			}
+			j++;
+		}
+		i++;
+	}
+	return (0);
 }
