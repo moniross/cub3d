@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/22 15:29:08 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 10:05:13 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,19 +35,42 @@ typedef struct s_textures
 	int				n_south;
 	int				n_west;
 	int				n_east;
+}	t_textures;
+
+typedef struct s_rgb
+{
 	int				*floor;
 	int				*ceiling;
 	int				n_floor;
 	int				n_ceiling;
+}	t_rgb;
+
+typedef struct s_map
+{
 	char			**map;
-}	t_textures;
+	int				height_map;
+	int				index_end_map;
+	int				pos_x;
+	int				pos_y;
+}	t_map;
+
+typedef enum e_player_position
+{
+	NORTH,
+	SOUTH,
+	WEST,
+	EAST
+}	t_player_position;
 
 typedef struct s_game
 {
-	t_textures	*textures;
-	char		**file;
-	int			floor_color;
-	int			ceiling_color;
+	t_rgb				*rgb;
+	t_textures			*textures;
+	t_map				*map;
+	t_player_position	player_position;
+	char				**file;
+	int					floor_color;
+	int					ceiling_color;
 }	t_game;
 
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
@@ -69,6 +92,9 @@ char	**ft_split(char const *s, char c);
 int		ft_atoi(const char *str);
 void	free_map(char **map, int j);
 void	free_game(t_game *game);
-int		get_rgb_number(t_textures *textures, char *line, int j);
-char	*ft_strchr(const char *s, int c);
+int		get_rgb_number(t_rgb *rgb, char *line, int j);
+int		creat_map(t_game *game, int *i, int j);
+int		count_row(char *line);
+int		is_map_valide(t_game *game);
+void	pos_player(t_game *game);
 #endif

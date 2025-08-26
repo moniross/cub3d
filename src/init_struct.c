@@ -6,11 +6,12 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/22 11:22:32 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/22 15:29:31 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 09:47:32 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
+#include <stdlib.h>
 
 t_game	*allocate_game(void)
 {
@@ -27,6 +28,9 @@ int	init_textures(t_game *game)
 	game->textures = malloc(sizeof(t_textures));
 	if (!game->textures)
 		return (printf("Error\n"), 1);
+	game->rgb = malloc(sizeof(t_rgb));
+	if (!game->textures)
+		return (printf("Error\n"), 1);
 	game->textures->north = NULL;
 	game->textures->south = NULL;
 	game->textures->west = NULL;
@@ -35,13 +39,13 @@ int	init_textures(t_game *game)
 	game->textures->n_south = 0;
 	game->textures->n_west = 0;
 	game->textures->n_east = 0;
-	game->textures->floor = malloc(sizeof(int) * 3);
-	if (!game->textures->floor)
+	game->rgb->floor = malloc(sizeof(int) * 3);
+	if (!game->rgb->floor)
 		return (printf("Error\n"), 1);
-	game->textures->ceiling = malloc(sizeof(int) * 3);
-	if (!game->textures->ceiling)
+	game->rgb->ceiling = malloc(sizeof(int) * 3);
+	if (!game->rgb->ceiling)
 	{
-		free(game->textures->floor);
+		free(game->rgb->floor);
 		return (printf("Error\n"), 1);
 	}
 	return (0);
@@ -57,16 +61,19 @@ t_game	*init_game(void)
 		free(game);
 		return (NULL);
 	}
-	game->textures->floor[0] = -1;
-	game->textures->floor[1] = -1;
-	game->textures->floor[2] = -1;
-	game->textures->ceiling[0] = -1;
-	game->textures->ceiling[1] = -1;
-	game->textures->ceiling[2] = -1;
-	game->textures->n_floor = 0;
-	game->textures->n_ceiling = 0;
+	game->map = malloc(sizeof(t_map));
+	if (!game->textures)
+		return (printf("Error\n"), NULL);
+	game->rgb->floor[0] = -1;
+	game->rgb->floor[1] = -1;
+	game->rgb->floor[2] = -1;
+	game->rgb->ceiling[0] = -1;
+	game->rgb->ceiling[1] = -1;
+	game->rgb->ceiling[2] = -1;
+	game->rgb->n_floor = 0;
+	game->rgb->n_ceiling = 0;
 	game->file = NULL;
-	game->textures->map = NULL;
+	game->map->map = NULL;
 	game->floor_color = -1;
 	game->ceiling_color = -1;
 	return (game);
@@ -82,16 +89,15 @@ void	free_game(t_game *game)
 			free(game->textures->south);
 			free(game->textures->west);
 			free(game->textures->east);
-			if (game->textures->floor)
-				free(game->textures->floor);
-			if (game->textures->ceiling)
-				free(game->textures->ceiling);
+			free(game->rgb->floor);
+			free(game->rgb->ceiling);
+			if (game->map->map)
+				free_map(game->map->map, 0);
 			free(game->textures);
 		}
-		if (game->file)
-			free_map(game->file, 0);
-		if (game->textures->map)
-			free_map(game->textures->map, 0);
+		free_map(game->file, 0);
+		free(game->rgb);
+		free(game->map);
 		free(game);
 	}
 }

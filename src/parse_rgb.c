@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/22 11:51:43 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/22 14:26:52 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 09:11:40 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,11 @@ char	*get_rgb_line(char *line, int start)
 	while (line[start] && (line[start] == '\t' || line[start] == ' ' ))
 		start++;
 	end = start;
-	while (line[end] && (line[end] != '\t' && line[end] != ' ' ))
+	while (line[end] && (line[end] != '\t'))
 		end++;
 	rgb_line = malloc(sizeof(char ) * (end - start + 1));
 	i = 0;
-	while (line[start] && (line[start] != ' ' && \
-line[start] != '\t' && line[start] != '\n'))
+	while (line[start] && (line[start] != '\t' && line[start] != '\n'))
 		rgb_line[i++] = line[start++];
 	rgb_line[i] = '\0';
 	while (line[start] && (line[start] == '\t' || line[start] == ' ' ))
@@ -35,7 +34,7 @@ line[start] != '\t' && line[start] != '\n'))
 	{
 		free(line);
 		free(rgb_line);
-		return (printf("Error\n"), exit(1), NULL);
+		return (printf("Error 6\n"), NULL);
 	}
 	return (rgb_line);
 }
@@ -71,21 +70,20 @@ int	*convert_rgb(char	*line)
 	while (split[i++])
 		count++;
 	if (count != 3 || count_commas(line) != 2)
-		return (free(rgb), free_map(split, 0), \
-printf("Error\n"), exit(1), NULL);
+		return (free(rgb), free_map(split, 0), NULL);
 	i = 0;
 	while (split[i])
 	{
 		nb = ft_atoi(split[i]);
 		if (nb < 0 || nb > 255)
-			return (printf("Error\n"), exit(1), NULL);
+			return (free(rgb), free_map(split, 0), NULL);
 		rgb[i] = nb;
 		i++;
 	}
 	return (free_map(split, 0), rgb);
 }
 
-int	get_rgb_number(t_textures *textures, char *line, int j)
+int	get_rgb_number(t_rgb *rgb, char *line, int j)
 {
 	char	*rgb_line;
 
@@ -94,19 +92,19 @@ int	get_rgb_number(t_textures *textures, char *line, int j)
 	if (line[j] == 'C')
 	{
 		rgb_line = get_rgb_line(line, j + 1);
-		if (textures->ceiling)
-			free(textures->ceiling);
-		textures->ceiling = convert_rgb(rgb_line);
-		textures->n_ceiling++;
+		if (rgb->ceiling)
+			free(rgb->ceiling);
+		rgb->ceiling = convert_rgb(rgb_line);
+		rgb->n_ceiling++;
 		free(rgb_line);
 	}
 	else if (line[j] == 'F')
 	{
 		rgb_line = get_rgb_line(line, j + 1);
-		if (textures->floor)
-			free(textures->floor);
-		textures->floor = convert_rgb(rgb_line);
-		textures->n_floor++;
+		if (rgb->floor)
+			free(rgb->floor);
+		rgb->floor = convert_rgb(rgb_line);
+		rgb->n_floor++;
 		free(rgb_line);
 	}
 	else

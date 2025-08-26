@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:23:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/22 15:28:53 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 10:11:14 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,18 +37,16 @@ line[start] != '\t' && line[start] != '\n'))
 		path = NULL;
 	}
 	if (path && check_ext(path, ".xpm") == 1)
-		return (printf("Error\n"), exit(1), NULL);
+		return (free(path), NULL);
 	return (path);
 }
 
 void	updat_testures(int *count, char **textures, char *line, int j)
 {
-	if (textures)
-	{
+	if (*textures)
 		free(*textures);
-		*textures = get_textures_path(line, j);
-		(*count)++;
-	}
+	*textures = get_textures_path(line, j);
+	(*count)++;
 }
 
 int	file_textures(t_textures *textures, char *line, int j)
@@ -76,9 +74,11 @@ game->textures->north == NULL || game->textures->south == NULL)
 	if ((game->textures->n_north != 1) || (game->textures->n_south != 1) || \
 (game->textures->n_west != 1) || (game->textures->n_east != 1))
 		return (printf("Error\n"), 1);
-	if (!game->textures->ceiling || game->textures->n_ceiling != 1)
+	if (!game->rgb->ceiling || game->rgb->n_ceiling != 1)
 		return (printf("Error\n"), 1);
-	if (!game->textures->floor || game->textures->n_floor != 1)
+	if (!game->rgb->floor || game->rgb->n_floor != 1)
+		return (printf("Error\n"), 1);
+	if (!game->map->map || is_map_valide(game) == 1)
 		return (printf("Error\n"), 1);
 	return (0);
 }
@@ -92,12 +92,15 @@ int	parse_textures(t_game *game)
 	{
 		if (file_textures(game->textures, game->file[i], 0) == 0)
 			i++;
-		else if (get_rgb_number(game->textures, game->file[i], 0) == 0)
+		else if (get_rgb_number(game->rgb, game->file[i], 0) == 0)
 			i++;
+		else if (creat_map(game, &i, 0) == 0)
+			break ;
 		else
 			i++;
 	}
 	if (check_error(game))
 		return (1);
+	pos_player(game);
 	return (0);
 }

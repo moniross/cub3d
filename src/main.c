@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:39:54 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/22 15:29:44 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/26 10:12:41 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,42 @@
 void	free_map(char **map, int j)
 {
 	while (map[j])
-		free(map[j++]);
+	{
+		free(map[j]);
+		j++;
+	}
 	free (map);
+}
+
+void	print_file_data(t_game *game)
+{
+	int	k;
+
+	printf("textures east: %s\ntextures west: %s\ntextures north: \
+%s\ntextures south: %s\n", game->textures->east, game->textures->west, \
+game->textures->north, game->textures->south);
+	if (game->rgb->ceiling)
+		printf("ceiling color: %d %d %d\n", game->rgb->ceiling[0], \
+game->rgb->ceiling[1], game->rgb->ceiling[2]);
+	if (game->rgb->floor)
+		printf("floor color: %d %d %d\n", game->rgb->floor[0], \
+game->rgb->floor[1], game->rgb->floor[2]);
+	k = 0;
+	printf("map:\n");
+	while (game->map->map[k])
+	{
+		printf("%s\n", game->map->map[k]);
+		k++;
+	}
+	printf("pos x: %d\npos y: %d\n", game->map->pos_x, game->map->pos_y);
+	if (game->player_position == NORTH)
+		printf("player position is NORTH\n");
+	if (game->player_position == SOUTH)
+		printf("player position is SOUTH\n");
+	if (game->player_position == EAST)
+		printf("player position is EAST\n");
+	if (game->player_position == WEST)
+		printf("player position is WEST\n");
 }
 
 int	main(int ac, char **av)
@@ -24,7 +58,7 @@ int	main(int ac, char **av)
 	t_game	*game;
 
 	if (ac != 2 || check_ext(av[1], ".cub") == 1)
-		return (printf("Error \n"), exit(1), 1);
+		return (printf("Error\n"), exit(1), 1);
 	game = init_game();
 	if (!game)
 		return (printf("Error\n"), exit(1), 1);
@@ -33,14 +67,7 @@ int	main(int ac, char **av)
 		return (free_game(game), printf("Error\n"), exit(1), 1);
 	if (parse_textures(game) == 1)
 		return (free_game(game), exit(1), 1);
-	printf("%s\n%s\n%s\n%s\n", game->textures->east, game->textures->west, \
-game->textures->north, game->textures->south);
-	if (game->textures->ceiling)
-		printf("%d %d %d\n", game->textures->ceiling[0], \
-game->textures->ceiling[1], game->textures->ceiling[2]);
-	if (game->textures->floor)
-		printf("%d %d %d\n", game->textures->floor[0], \
-game->textures->floor[1], game->textures->floor[2]);
+	print_file_data(game);
 	free_game(game);
 	return (0);
 }
