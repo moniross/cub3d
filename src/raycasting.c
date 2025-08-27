@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 17:31:05 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 19:02:40 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,11 +78,15 @@ int	calcul_width(t_game *game)
 	return (width);
 }
 
+int	convert_to_rgb(int r, int g, int b)
+{
+	return (r << 16 | g << 8 | b << 0);
+}
+
 int	ray_casting(t_game *game)
 {
-	game->floor_color = 0xAA7941;
-	game->ceiling_color = 0x2EC8FF;
-
+	game->floor_color = convert_to_rgb(game->rgb->floor[0], game->rgb->floor[1], game->rgb->floor[2]);
+	game->ceiling_color = convert_to_rgb(game->rgb->ceiling[0], game->rgb->ceiling[1], game->rgb->ceiling[2]);
 	game->map->width_map = calcul_width(game);
 	printf("width: %d\n", game->map->width_map);
 	printf("height: %d\n", game->map->height_map);
