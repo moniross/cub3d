@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
+/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/26 10:42:33 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/27 16:11:52 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,67 @@
 # include <limits.h>
 # include <mlx.h>
 # include <fcntl.h>
+# include <math.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
+
+#define TILE_SIZE 32
+
+typedef struct s_player
+{
+	double	pos_x;
+	double	pos_y;
+	int		dir_x;
+	int		dir_y;
+	int		turn_dir;
+	int		walk_dir;
+	int		move_left_right;
+	double	rot_angle;
+	double	move_speed;
+	double	rot_speed;
+}	t_player;
+
+typedef struct s_img
+{
+	void	*mlx_img;
+	char	*addr;
+	int		bits_per_pixel;
+	int		line_len;
+	int		endian;
+} t_img;
+
+typedef struct s_ray
+{
+	double	ray_angle;
+	double	x_step;
+	double	y_step;
+	double	point_x;
+	double 	point_y;
+	double 	next_point_x;
+	double	next_point_y;
+	double	hor_wallhit_x;
+	double	hor_wallhit_y;
+	double	ver_wallhit_x;
+	double	ver_wallhit_y;
+	double	hor_dist;
+	double	ver_dist;
+	double	distance;
+	int 	hit_ver_or_hor;
+	double	wall_hit_x;
+	double	wall_hit_y;
+} t_ray;
+
+typedef struct s_raycast
+{
+	double	fov;
+	int		ray_per_col;
+	int		ray_num;
+	int		wallTopPixel;
+	int		wallBottomPixel;
+	t_ray	*ray;
+} t_raycast;
 
 typedef struct s_textures
 {
@@ -49,6 +106,7 @@ typedef struct s_map
 {
 	char			**map;
 	int				height_map;
+	int				width_map;
 	int				index_end_map;
 	int				pos_x;
 	int				pos_y;
@@ -71,6 +129,16 @@ typedef struct s_game
 	char				**file;
 	int					floor_color;
 	int					ceiling_color;
+	void				*mlx;
+	void				*win;
+	int					win_height;
+	int					win_width;
+	int					map_height;
+	int					map_width;
+	int					tile_size;
+	t_img				img;
+	t_player			player;
+	t_raycast			raycast;
 }	t_game;
 
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
@@ -98,4 +166,20 @@ int		count_row(char *line);
 int		is_map_valide(t_game *game);
 void	pos_player(t_game *game);
 int		cheek_spaces(t_game *game);
+
+// raycasting
+int		ray_casting(t_game *game);
+void	init_player(t_game *game);
+void	init_rays(t_game *game);
+int		init_mlx(t_game *game);
+void	update_player(t_game *game);
+int		key_press_hook(int keycode, t_game *game);
+int		key_release_hook(int keycode, t_game *game);
+int		render_game(t_game *game);
+int 	cast_rays(t_game *game);
+int		h_intersection(t_game *game, int i);
+int		v_intersection(t_game *game, int i);
+double	points_distance(double x1, double y1, double x2, double y2);
+int		has_wall_at(t_game *game, double x, double y);
+void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 #endif

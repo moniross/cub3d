@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:23 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 13:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 16:34:59 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,25 @@
 
 void	player_direction(t_game *game)
 {
-	if (game->direction == 'N')
+	if (game->player_position == NORTH)
 	{
 		game->player.dir_x = 0;
 		game->player.dir_y = -1;
 		game->player.rot_angle = (3 * M_PI) / 2;
 	}
-	else if (game->direction == 'S')
+	else if (game->player_position == SOUTH)
 	{
 		game->player.dir_x = 0;
 		game->player.dir_y = 1;
 		game->player.rot_angle = M_PI / 2;
 	}
-	else if (game->direction == 'E')
+	else if (game->player_position == EAST)
 	{
 		game->player.dir_x = 1;
 		game->player.dir_y = 0;
 		game->player.rot_angle = 0;
 	}
-	else if (game->direction == 'W')
+	else if (game->player_position == WEST)
 	{
 		game->player.dir_x = -1;
 		game->player.dir_y = 0;
@@ -54,9 +54,9 @@ int	is_not_wall(t_game *game, long x, long y)
 	int		i;
 	int		j;
 
-	i = floor(x / game->tile_size);
-	j = floor(y / game->tile_size);
-	if (game->map[j][i] != '1')
+	i = floor(x / TILE_SIZE);
+	j = floor(y / TILE_SIZE);
+	if (game->map->map[j][i] != '1')
 	{
 		return (1);
 	}

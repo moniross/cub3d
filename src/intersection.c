@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 14:29:51 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 14:42:03 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 16:34:59 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,14 +52,14 @@ int	h_intersection(t_game *game, int i)
 		ray_right = 1;
 	else
 		ray_right = 0;
-	game->raycast.ray[i].point_y = floor(game->player.pos_y / game->tile_size) * game->tile_size;
+	game->raycast.ray[i].point_y = floor(game->player.pos_y / TILE_SIZE) * TILE_SIZE;
 	if (ray_down)
-		game->raycast.ray[i].point_y += game->tile_size;
+		game->raycast.ray[i].point_y += TILE_SIZE;
 	game->raycast.ray[i].point_x = game->player.pos_x + (game->raycast.ray[i].point_y - game->player.pos_y) / tan(game->raycast.ray[i].ray_angle);
-	game->raycast.ray[i].y_step = game->tile_size;
+	game->raycast.ray[i].y_step = TILE_SIZE;
 	if (!ray_down)
 		game->raycast.ray[i].y_step *= -1;
-	game->raycast.ray[i].x_step = game->tile_size / tan(game->raycast.ray[i].ray_angle);
+	game->raycast.ray[i].x_step = TILE_SIZE / tan(game->raycast.ray[i].ray_angle);
 	if (!ray_right && game->raycast.ray[i].x_step > 0)
 		game->raycast.ray[i].x_step *= -1;
 	if (ray_right && game->raycast.ray[i].x_step < 0)
@@ -107,14 +107,14 @@ int	v_intersection(t_game *game, int i)
 		ray_right = 1;
 	else
 		ray_right = 0;
-	game->raycast.ray[i].point_x = floor(game->player.pos_x / game->tile_size) * game->tile_size;
+	game->raycast.ray[i].point_x = floor(game->player.pos_x / TILE_SIZE) * TILE_SIZE;
 	if (ray_right)
-		game->raycast.ray[i].point_x += game->tile_size;
+		game->raycast.ray[i].point_x += TILE_SIZE;
 	game->raycast.ray[i].point_y = game->player.pos_y + (game->raycast.ray[i].point_x - game->player.pos_x) * tan(game->raycast.ray[i].ray_angle);
-	game->raycast.ray[i].x_step = game->tile_size;
+	game->raycast.ray[i].x_step = TILE_SIZE;
 	if (!ray_right)
 		game->raycast.ray[i].x_step *= -1;
-	game->raycast.ray[i].y_step = game->tile_size * tan(game->raycast.ray[i].ray_angle);
+	game->raycast.ray[i].y_step = TILE_SIZE * tan(game->raycast.ray[i].ray_angle);
 	if (!ray_down && game->raycast.ray[i].y_step > 0)
 		game->raycast.ray[i].y_step *= -1;
 	if (ray_down && game->raycast.ray[i].y_step < 0)

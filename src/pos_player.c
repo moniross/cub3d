@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pos_player.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
+/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:03:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/26 11:37:03 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/27 16:04:46 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,26 +17,26 @@ void	update_pos_player(t_game *game, int i, int j, char pos)
 	if (pos == 'N')
 	{
 		game->player_position = NORTH;
-		game->map->pos_x = i;
-		game->map->pos_y = j;
+		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
+		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
 	}
 	else if (pos == 'S')
 	{
 		game->player_position = SOUTH;
-		game->map->pos_x = i;
-		game->map->pos_y = j;
+		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
+		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
 	}
 	else if (pos == 'E')
 	{
 		game->player_position = EAST;
-		game->map->pos_x = i;
-		game->map->pos_y = j;
+		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
+		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
 	}
 	else if (pos == 'W')
 	{
 		game->player_position = WEST;
-		game->map->pos_x = i;
-		game->map->pos_y = j;
+		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
+		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
 	}
 }
 

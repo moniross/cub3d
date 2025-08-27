@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
+/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:39:54 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/26 10:12:41 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/27 16:30:09 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,7 @@ int	main(int ac, char **av)
 	if (parse_textures(game) == 1)
 		return (free_game(game), exit(1), 1);
 	print_file_data(game);
+	ray_casting(game);
 	free_game(game);
 	return (0);
 }

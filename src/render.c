@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:20 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 14:33:34 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 16:34:59 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	render_3d_walls(t_game *game, int i)
 	if (correct_wall_dist < 0.0001)
 		correct_wall_dist = 0.0001;
 	dist_to_projection = (game->win_width / 2) / tan(game->raycast.fov / 2);
-	projected_wall_height = ((game->tile_size / correct_wall_dist) * dist_to_projection);
+	projected_wall_height = ((TILE_SIZE / correct_wall_dist) * dist_to_projection);
 	game->raycast.wallTopPixel = (game->win_height / 2) - (projected_wall_height / 2);
 	game->raycast.wallBottomPixel = (game->win_height / 2) + (projected_wall_height / 2);
 	if (game->raycast.wallTopPixel < 0)
