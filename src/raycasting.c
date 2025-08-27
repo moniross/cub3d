@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:47:05 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 17:31:05 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,11 +62,20 @@ int	cast_rays(t_game *game)
 
 int	calcul_width(t_game *game)
 {
-	int	count;
+	int	y;
+	int count[game->map->height_map];
+	int	width;
 
-	count = 0;
-	count = ft_strlen(game->map->map[0]);
-	return (count);
+	width = ft_strlen(game->map->map[0]);
+	y = 1;
+	while (y < game->map->height_map)
+	{
+		count[y] = ft_strlen(game->map->map[y]);
+		if (count[y] > width)
+			width = count[y];
+		y++;
+	}
+	return (width);
 }
 
 int	ray_casting(t_game *game)
@@ -75,6 +84,8 @@ int	ray_casting(t_game *game)
 	game->ceiling_color = 0x2EC8FF;
 
 	game->map->width_map = calcul_width(game);
+	printf("width: %d\n", game->map->width_map);
+	printf("height: %d\n", game->map->height_map);
 	game->win_width = TILE_SIZE * game->map->width_map;
 	game->win_height = TILE_SIZE * game->map->height_map;
 	printf("WINDOW: %dx%d\n",game->win_width, game->win_height);
