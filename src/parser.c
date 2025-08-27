@@ -6,7 +6,7 @@
 /*   By: abdelhamid <abdelhamid@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/19 10:14:44 by aelbouz           #+#    #+#             */
-/*   Updated: 2025/08/20 11:23:45 by abdelhamid       ###   ########.fr       */
+/*   Updated: 2025/08/22 11:22:58 by abdelhamid       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,23 +71,4 @@ char	**read_file(char *filename, int i)
 	}
 	map[i] = NULL;
 	return (close(fd), free(line), map);
-}
-
-t_game *init_game()
-{
-    t_game *game = malloc(sizeof(t_game));
-    if (!game)
-        return (printf("Error\n"), exit(1), NULL);
-    game->textures = malloc(sizeof(t_textures));
-    if (!game->textures)
-        return (free(game), printf("Error\n"), exit(1), NULL);
-    game->textures->north = NULL;
-    game->textures->south = NULL;
-    game->textures->west = NULL;
-    game->textures->east = NULL;
-    game->file = NULL;
-	game->map = NULL;
-    game->floor_color = -1;
-    game->ceiling_color = -1;
-    return (game);
 }
