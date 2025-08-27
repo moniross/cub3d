@@ -1,6 +1,7 @@
 # programme name
 cub3D
-
+resources/
+.vscode/
 # Prerequisites
 *.d
 
