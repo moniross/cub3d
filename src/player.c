@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:23 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:34:59 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 16:53:52 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ void	init_player(t_game *game)
 	game->player.walk_dir = 0;
 	game->player.move_speed = 2.0;
 	game->player.rot_speed = 2 * (M_PI / 180);
+	game->player.pos_x = game->map->pos_x;
+	game->player.pos_y = game->map->pos_y;
 }
 
 int	is_not_wall(t_game *game, long x, long y)

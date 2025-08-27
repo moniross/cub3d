@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:36:08 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 16:47:05 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ int	ray_casting(t_game *game)
 	game->win_height = TILE_SIZE * game->map->height_map;
 	printf("WINDOW: %dx%d\n",game->win_width, game->win_height);
 	init_player(game);
+	printf("x=%d y=%d\n", game->player.dir_x, game->player.dir_y);
 	init_rays(game);
 	if (!init_mlx(game))
 	{

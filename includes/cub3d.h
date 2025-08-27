@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:11:52 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/27 16:50:44 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,9 +133,6 @@ typedef struct s_game
 	void				*win;
 	int					win_height;
 	int					win_width;
-	int					map_height;
-	int					map_width;
-	int					tile_size;
 	t_img				img;
 	t_player			player;
 	t_raycast			raycast;
