@@ -1,8 +1,29 @@
 NAME = cub3D
-SRC = src/main.c src/helper_functions/ft_strncmp.c src/helper_functions/ft_strlen.c src/parsing_textures/parser.c src/helper_functions/get_next_line.c src/helper_functions/ft_strrchr.c \
-src/helper_functions/ft_strdup.c src/helper_functions/ft_strlcat.c src/helper_functions/ft_strlcpy.c src/helper_functions/ft_strjoin.c src/helper_functions/ft_substr.c src/parsing_textures/parse_file_configue.c\
-src/helper_functions/ft_atoi.c src/helper_functions/ft_split.c src/parsing_textures/init_struct.c src/parsing_textures/parse_rgb.c src/parsing_textures/fill_map.c src/parsing_textures/check_errors.c src/parsing_textures/pos_player.c \
-src/raycasting/raycasting.c src/raycasting/raycasting_utils.c src/raycasting/player.c src/raycasting/render.c src/raycasting/intersection.c
+SRC = \
+	src/main.c \
+	src/helper_functions/ft_strncmp.c \
+	src/helper_functions/ft_strlen.c \
+	src/helper_functions/get_next_line.c \
+	src/helper_functions/ft_strrchr.c \
+	src/helper_functions/ft_strdup.c \
+	src/helper_functions/ft_strlcat.c \
+	src/helper_functions/ft_strlcpy.c \
+	src/helper_functions/ft_strjoin.c \
+	src/helper_functions/ft_substr.c \
+	src/helper_functions/ft_atoi.c \
+	src/helper_functions/ft_split.c \
+	src/parsing_textures/parse_file_configue.c \
+	src/parsing_textures/parser.c \
+	src/parsing_textures/init_struct.c \
+	src/parsing_textures/parse_rgb.c \
+	src/parsing_textures/fill_map.c \
+	src/parsing_textures/check_errors.c \
+	src/parsing_textures/pos_player.c \
+	src/raycasting/raycasting.c \
+	src/raycasting/raycasting_utils.c \
+	src/raycasting/player.c \
+	src/raycasting/render.c \
+	src/raycasting/intersection.c
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
 FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
