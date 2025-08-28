@@ -5,7 +5,7 @@ src/ft_atoi.c src/ft_split.c src/init_struct.c src/parse_rgb.c src/fill_map.c sr
 src/raycasting.c src/raycasting_utils.c src/player.c src/render.c src/intersection.c
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
-FLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
+FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
 LFLAGS = -lmlx -framework OpenGL -framework AppKit
 
 all: $(NAME)

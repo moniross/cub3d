@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:23 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:53:52 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 11:05:45 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,15 @@ int	is_not_wall(t_game *game, long x, long y)
 	int		i;
 	int		j;
 
+	if (x < 0 || x >= game->win_width || y < 0 || y >= game->win_height)
+		return (0);
 	i = floor(x / TILE_SIZE);
 	j = floor(y / TILE_SIZE);
+	if (i < 0 || i >= game->map->width_map
+		|| j < 0 || j >= game->map->height_map)
+	{
+		return (0);
+	}
 	if (game->map->map[j][i] != '1')
 	{
 		return (1);

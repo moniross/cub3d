@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:11:08 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:51:26 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 11:06:37 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ void	init_rays(t_game *game)
 	game->raycast.ray_per_col = 1;
 	game->raycast.ray_num = game->win_width / game->raycast.ray_per_col;
 	game->raycast.fov = 60 * (M_PI / 180);
+	game->raycast.ray = NULL;
 }
 
 double	points_distance(double x1, double y1, double x2, double y2)
@@ -26,19 +27,19 @@ double	points_distance(double x1, double y1, double x2, double y2)
 
 int	has_wall_at(t_game *game, double x, double y)
 {
-	int	map_grid_x;
-	int	map_grid_y;
+	int	i;
+	int	j;
 
 	if (x < 0 || x >= game->win_width || y < 0 || y >= game->win_height)
-		return (1);
-	map_grid_x = floor(x / TILE_SIZE);
-	map_grid_y = floor(y / TILE_SIZE);
-	if (map_grid_x < 0 || map_grid_x >= game->map->width_map
-		|| map_grid_y < 0 || map_grid_y >=  game->map->height_map)
+		return (0);
+	i = floor(x / TILE_SIZE);
+	j = floor(y / TILE_SIZE);
+	if (i < 0 || i >= game->map->width_map
+		|| j < 0 || j >= game->map->height_map)
 	{
-		return (1);
+		return (0);
 	}
-	if (game->map->map[map_grid_y][map_grid_x] == '1')
+	if (game->map->map[j][i] == '1')
 		return (1);
 	return (0);
 }
