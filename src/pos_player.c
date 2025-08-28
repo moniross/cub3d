@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:03:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/27 16:04:46 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 11:25:39 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,24 +19,32 @@ void	update_pos_player(t_game *game, int i, int j, char pos)
 		game->player_position = NORTH;
 		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
+		printf("player i: %d\n", i);
+		printf("player j: %d\n", j);
 	}
 	else if (pos == 'S')
 	{
 		game->player_position = SOUTH;
 		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
+		printf("player i: %d\n", i);
+		printf("player j: %d\n", j);
 	}
 	else if (pos == 'E')
 	{
 		game->player_position = EAST;
 		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
+		printf("player i: %d\n", i);
+		printf("player j: %d\n", j);
 	}
 	else if (pos == 'W')
 	{
 		game->player_position = WEST;
 		game->map->pos_x = i * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = j * TILE_SIZE + TILE_SIZE / 2;
+		printf("player i: %d\n", i);
+		printf("player j: %d\n", j);
 	}
 }
 
