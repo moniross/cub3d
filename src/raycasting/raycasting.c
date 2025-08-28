@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 13:19:59 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,11 @@ int	calcul_width(t_game *game)
 		y++;
 	}
 	return (width);
+}
+
+int	calcul_width_at(t_game *game, int y)
+{
+	return (ft_strlen(game->map->map[y]));
 }
 
 int	convert_to_rgb(int r, int g, int b)

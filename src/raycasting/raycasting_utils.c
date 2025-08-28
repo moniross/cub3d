@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:11:08 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 16:09:32 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,13 @@ int	has_wall_at(t_game *game, double x, double y)
 	int	j;
 
 	if (x < 0 || x >= game->win_width || y < 0 || y >= game->win_height)
-		return (0);
+		return (1);
 	i = floor(x / TILE_SIZE);
 	j = floor(y / TILE_SIZE);
-	if (i < 0 || i >= game->map->width_map
+	if (i < 0 || i >= calcul_width_at(game, j)
 		|| j < 0 || j >= game->map->height_map)
 	{
-		return (0);
+		return (1);
 	}
 	if (game->map->map[j][i] == '1')
 		return (1);
