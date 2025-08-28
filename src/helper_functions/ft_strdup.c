@@ -1,27 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strncmp.c                                       :+:      :+:    :+:   */
+/*   ft_strdup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/29 09:29:27 by aelbouz           #+#    #+#             */
-/*   Updated: 2025/08/19 10:20:41 by aelbouz          ###   ########.fr       */
+/*   Created: 2024/10/29 16:50:37 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/28 11:31:27 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3d.h"
+#include "../../includes/cub3d.h"
 
-int	ft_strncmp(const char *s1, const char *s2, size_t n)
+char	*ft_strdup(const char *s1)
 {
+	char	*p;
 	size_t	i;
 
-	if (n == 0)
-		return (0);
+	p = (char *)malloc((ft_strlen(s1) + 1) * sizeof(char));
 	i = 0;
-	while (i < n - 1 && s1[i] && s2[i] && s1[i] == s2[i])
+	if (p == NULL)
+		return (NULL);
+	while (s1[i])
 	{
+		p[i] = s1[i];
 		i++;
 	}
-	return ((unsigned char)s1[i] - (unsigned char )s2[i]);
+	p[i] = '\0';
+	return (p);
 }

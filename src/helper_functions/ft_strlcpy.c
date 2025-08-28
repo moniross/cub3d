@@ -1,23 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/28 09:13:47 by aelbouz           #+#    #+#             */
-/*   Updated: 2025/08/19 10:20:31 by aelbouz          ###   ########.fr       */
+/*   Created: 2024/10/28 15:56:39 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/28 11:31:35 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3d.h"
+#include "../../includes/cub3d.h"
 
-size_t	ft_strlen(const char *s)
+size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
 {
 	size_t	i;
+	size_t	lens;
 
+	lens = ft_strlen(src);
+	if (dstsize == 0)
+		return (lens);
 	i = 0;
-	while (s[i])
+	while (src[i] && i + 1 < dstsize)
+	{
+		dst[i] = src[i];
 		i++;
-	return (i);
+	}
+	dst[i] = '\0';
+	return (lens);
 }

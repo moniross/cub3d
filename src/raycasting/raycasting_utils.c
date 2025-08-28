@@ -6,11 +6,11 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:11:08 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 11:06:37 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3d.h"
+#include "../../includes/cub3d.h"
 
 void	init_rays(t_game *game)
 {

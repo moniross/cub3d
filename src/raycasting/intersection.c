@@ -6,11 +6,11 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 14:29:51 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:34:59 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3d.h"
+#include "../../includes/cub3d.h"
 
 int	h_steps(t_game *game, int i, int ray_down)
 {

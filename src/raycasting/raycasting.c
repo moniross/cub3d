@@ -6,11 +6,11 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 19:02:40 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3d.h"
+#include "../../includes/cub3d.h"
 
 int	cast_ray(t_game *game, int i)
 {

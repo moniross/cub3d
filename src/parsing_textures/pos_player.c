@@ -6,11 +6,11 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:03:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/28 11:25:39 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3d.h"
+#include "../../includes/cub3d.h"
 
 void	update_pos_player(t_game *game, int i, int j, char pos)
 {

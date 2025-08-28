@@ -1,31 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strlcpy.c                                       :+:      :+:    :+:   */
+/*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
+/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/28 15:56:39 by aelbouz           #+#    #+#             */
-/*   Updated: 2025/08/19 10:31:35 by aelbouz          ###   ########.fr       */
+/*   Created: 2024/10/29 09:29:27 by aelbouz           #+#    #+#             */
+/*   Updated: 2025/08/28 11:31:13 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cub3d.h"
+#include "../../includes/cub3d.h"
 
-size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
-	size_t	lens;
 
-	lens = ft_strlen(src);
-	if (dstsize == 0)
-		return (lens);
+	if (n == 0)
+		return (0);
 	i = 0;
-	while (src[i] && i + 1 < dstsize)
+	while (i < n - 1 && s1[i] && s2[i] && s1[i] == s2[i])
 	{
-		dst[i] = src[i];
 		i++;
 	}
-	dst[i] = '\0';
-	return (lens);
+	return ((unsigned char)s1[i] - (unsigned char )s2[i]);
 }
