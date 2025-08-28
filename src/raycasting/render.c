@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:20 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 16:31:00 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,10 @@ int	render_game(t_game *game)
 int	key_press_hook(int keycode, t_game *game)
 {
 	if (keycode == 53)
+	{
+		free_game(game);
 		exit(0);
+	}
 	else if (keycode == 13)
 		game->player.walk_dir = 1;
 	else if (keycode == 1)
@@ -109,4 +112,10 @@ int	key_release_hook(int keycode, t_game *game)
 	else if (keycode == 123 || keycode == 124)
 		game->player.turn_dir = 0;
 	return (0);
+}
+
+int close_window(t_game *game)
+{
+	free_game(game);
+	exit(0);
 }

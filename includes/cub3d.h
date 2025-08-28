@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 13:21:12 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 16:24:16 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -180,4 +180,5 @@ double	points_distance(double x1, double y1, double x2, double y2);
 int		has_wall_at(t_game *game, double x, double y);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 int		calcul_width_at(t_game *game, int y);
+int		close_window(t_game *game);
 #endif

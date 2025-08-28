@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 13:19:59 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/28 16:33:44 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ int	ray_casting(t_game *game)
 	mlx_loop_hook(game->mlx, render_game, game);
 	mlx_hook(game->win, 2, 0, key_press_hook, game);
 	mlx_hook(game->win, 3, 0, key_release_hook, game);
+	mlx_hook(game->win, 17, 0, close_window, game);
 	mlx_loop(game->mlx);
 	return (0);
 }
-
