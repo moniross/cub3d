@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:11:08 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 16:09:32 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/29 11:20:27 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	init_rays(t_game *game)
 {
 	game->raycast.ray_per_col = 1;
-	game->raycast.ray_num = game->win_width / game->raycast.ray_per_col;
+	game->raycast.ray_num = WIN_WIDTH / game->raycast.ray_per_col;
 	game->raycast.fov = 60 * (M_PI / 180);
 	game->raycast.ray = NULL;
 }
@@ -30,15 +30,12 @@ int	has_wall_at(t_game *game, double x, double y)
 	int	i;
 	int	j;
 
-	if (x < 0 || x >= game->win_width || y < 0 || y >= game->win_height)
-		return (1);
 	i = floor(x / TILE_SIZE);
 	j = floor(y / TILE_SIZE);
-	if (i < 0 || i >= calcul_width_at(game, j)
-		|| j < 0 || j >= game->map->height_map)
-	{
+	if (j < 0 || j >= game->map->height_map)
 		return (1);
-	}
+	if (i < 0 || i >= (int)ft_strlen(game->map->map[j]))
+		return (1);
 	if (game->map->map[j][i] == '1')
 		return (1);
 	return (0);
@@ -50,11 +47,11 @@ int	init_mlx(t_game *game)
 	if (!game->mlx)
 		return (0);
 	game->win = mlx_new_window(game->mlx,
-			game->win_width, game->win_height, "cub3d");
+			WIN_WIDTH, WIN_HEIGHT, "cub3d");
 	if (!game->win)
 		return (0);
 	game->img.mlx_img = mlx_new_image(game->mlx,
-			game->win_width, game->win_height);
+			WIN_WIDTH, WIN_HEIGHT);
 	if (!game->img.mlx_img)
 		return (0);
 	game->img.addr = mlx_get_data_addr(game->img.mlx_img,

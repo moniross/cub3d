@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 16:24:16 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/08/29 11:50:46 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@
 # endif
 
 #define TILE_SIZE 32
+# define WIN_WIDTH 1088
+# define WIN_HEIGHT 512
 
 typedef struct s_player
 {
@@ -58,18 +60,20 @@ typedef struct s_ray
 	double	y_step;
 	double	point_x;
 	double 	point_y;
-	double 	next_point_x;
-	double	next_point_y;
-	double	hor_wallhit_x;
-	double	hor_wallhit_y;
-	double	ver_wallhit_x;
-	double	ver_wallhit_y;
+	double 	next_x;
+	double	next_y;
+	double	h_wallhit_x;
+	double	h_wallhit_y;
+	double	v_wallhit_x;
+	double	v_wallhit_y;
 	double	hor_dist;
 	double	ver_dist;
 	double	distance;
-	int 	hit_ver_or_hor;
+	int 	hit_v_or_h;
 	double	wall_hit_x;
 	double	wall_hit_y;
+	int		ray_down;
+	int		ray_right;
 } t_ray;
 
 typedef struct s_raycast
@@ -106,7 +110,6 @@ typedef struct s_map
 {
 	char			**map;
 	int				height_map;
-	int				width_map;
 	int				index_end_map;
 	int				pos_x;
 	int				pos_y;
@@ -131,8 +134,6 @@ typedef struct s_game
 	int					ceiling_color;
 	void				*mlx;
 	void				*win;
-	int					win_height;
-	int					win_width;
 	t_img				img;
 	t_player			player;
 	t_raycast			raycast;
@@ -179,6 +180,6 @@ int		v_intersection(t_game *game, int i);
 double	points_distance(double x1, double y1, double x2, double y2);
 int		has_wall_at(t_game *game, double x, double y);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
-int		calcul_width_at(t_game *game, int y);
 int		close_window(t_game *game);
+int		is_not_wall(t_game *game, long x, long y);
 #endif

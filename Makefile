@@ -23,7 +23,10 @@ SRC = \
 	src/raycasting/raycasting_utils.c \
 	src/raycasting/player.c \
 	src/raycasting/render.c \
-	src/raycasting/intersection.c
+	src/raycasting/h_intersection.c \
+	src/raycasting/v_intersection.c \
+	src/raycasting/keys_hook.c \
+	src/raycasting/check_walls.c
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
 FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
