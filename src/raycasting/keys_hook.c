@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:57:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/28 17:57:22 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/01 18:18:04 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ int	key_press_hook(int keycode, t_game *game)
 {
 	if (keycode == 53)
 	{
+		mlx_cleanup(game);
 		free_game(game);
 		exit(0);
 	}
@@ -47,6 +48,7 @@ int	key_release_hook(int keycode, t_game *game)
 
 int	close_window(t_game *game)
 {
+	mlx_cleanup(game);
 	free_game(game);
 	exit(0);
 }

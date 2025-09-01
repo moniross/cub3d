@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/22 11:22:32 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/01 18:15:01 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,16 @@ t_game	*init_game(void)
 	game->floor_color = -1;
 	game->ceiling_color = -1;
 	return (game);
+}
+
+void	mlx_cleanup(t_game *game)
+{
+	mlx_destroy_image(game->mlx, game->north_texture.texture_img.img_ptr);
+	mlx_destroy_image(game->mlx, game->south_texture.texture_img.img_ptr);
+	mlx_destroy_image(game->mlx, game->east_texture.texture_img.img_ptr);
+	mlx_destroy_image(game->mlx, game->west_texture.texture_img.img_ptr);
+	mlx_destroy_image(game->mlx, game->img.img_ptr);
+	mlx_destroy_window(game->mlx, game->win);
 }
 
 void	free_game(t_game *game)
