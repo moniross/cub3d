@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:20 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/29 11:55:33 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/01 18:04:31 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,17 +33,64 @@ void	render_ceiling_floor(t_game *game)
 	}
 }
 
+t_textures get_texture(t_game *game, int i)
+{
+	if (game->raycast.ray[i].hit_v_or_h == 1)
+	{
+		if (game->raycast.ray[i].ray_down)
+			return (game->north_texture);
+		else
+			return (game->south_texture);
+	}
+	else
+	{
+		if (game->raycast.ray[i].ray_right)
+			return (game->west_texture);
+		else
+			return (game->east_texture);
+	}
+}
+
+int	get_color(t_textures *texture, int x, int y)
+{
+	char				*address;
+	unsigned int		color;
+
+	// printf("x: %d y: %d\n", x, y);
+	// if (x < 0 || x >= texture->width || y < 0 || y >= texture->height)
+	// 	return (0x0);
+	address = texture->texture_img.addr + (y * texture->texture_img.line_len + x * (texture->texture_img.bits_per_pixel / 8));
+	color = *(unsigned int *)address;
+	return (color);
+}
+
+
 void	draw_walls(t_game *game, int i)
 {
-	int	y;
+	int				y;
+	int				texture_x;
+	int				texture_y;
+	double			offset;
+	t_textures		texture;
+	int				distance_from_top;
+	double			scale;
+	unsigned int	color;
 
+	if (game->raycast.ray[i].hit_v_or_h == 1)
+		offset = fmod(game->raycast.ray[i].wall_hit_x, TILE_SIZE);
+	else
+		offset = fmod(game->raycast.ray[i].wall_hit_y, TILE_SIZE);
+	texture_x = (int)offset;
+	// flip
+	texture = get_texture(game, i);
 	y = game->raycast.wallTopPixel;
 	while (y < game->raycast.wallBottomPixel)
 	{
-		if (game->raycast.ray[i].hit_v_or_h == 0)
-			my_mlx_pixel_put(game, i, y, 0x00808080);
-		else
-			my_mlx_pixel_put(game, i, y, 0x00CCCCCC);
+		distance_from_top = y - game->raycast.wallTopPixel;
+		scale = (double)texture.height / game->raycast.ray[i].projected_wall_height;
+		texture_y = (int)(distance_from_top * scale);
+		color = get_color(&texture, texture_x, texture_y);
+		my_mlx_pixel_put(game, i, y, color);
 		y++;
 	}
 }
@@ -52,7 +99,6 @@ int	render_3d_walls(t_game *game, int i)
 {
 	double	correct_wall_dist;
 	double	dist_to_projection;
-	double	projected_wall_height;
 
 	correct_wall_dist = game->raycast.ray[i].distance
 		* cos(game->raycast.ray[i].ray_angle - game->player.rot_angle);
@@ -60,12 +106,12 @@ int	render_3d_walls(t_game *game, int i)
 		correct_wall_dist = 0.0001;
 	dist_to_projection = (WIN_WIDTH / 2)
 		/ tan(game->raycast.fov / 2);
-	projected_wall_height = ((TILE_SIZE
+	game->raycast.ray[i].projected_wall_height = ((TILE_SIZE
 				/ correct_wall_dist) * dist_to_projection) * 0.5;
 	game->raycast.wallTopPixel = (WIN_HEIGHT / 2)
-		- (projected_wall_height / 2);
+		- (game->raycast.ray[i].projected_wall_height / 2);
 	game->raycast.wallBottomPixel = (WIN_HEIGHT / 2)
-		+ (projected_wall_height / 2);
+		+ (game->raycast.ray[i].projected_wall_height / 2);
 	if (game->raycast.wallTopPixel < 0)
 		game->raycast.wallTopPixel = 0;
 	if (game->raycast.wallBottomPixel > WIN_HEIGHT)
@@ -88,6 +134,6 @@ int	render_game(t_game *game)
 		render_3d_walls(game, i);
 		i++;
 	}
-	mlx_put_image_to_window(game->mlx, game->win, game->img.mlx_img, 0, 0);
+	mlx_put_image_to_window(game->mlx, game->win, game->img.img_ptr, 0, 0);
 	return (0);
 }

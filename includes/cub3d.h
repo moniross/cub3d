@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/29 11:50:46 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/01 14:28:30 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ typedef struct s_player
 
 typedef struct s_img
 {
-	void	*mlx_img;
+	void	*img_ptr;
 	char	*addr;
 	int		bits_per_pixel;
 	int		line_len;
@@ -74,6 +74,7 @@ typedef struct s_ray
 	double	wall_hit_y;
 	int		ray_down;
 	int		ray_right;
+	double	projected_wall_height;
 } t_ray;
 
 typedef struct s_raycast
@@ -96,6 +97,9 @@ typedef struct s_textures
 	int				n_south;
 	int				n_west;
 	int				n_east;
+	int				width;
+	int				height;
+	t_img			texture_img;
 }	t_textures;
 
 typedef struct s_rgb
@@ -137,6 +141,10 @@ typedef struct s_game
 	t_img				img;
 	t_player			player;
 	t_raycast			raycast;
+	t_textures			north_texture;
+	t_textures			south_texture;
+	t_textures			east_texture;
+	t_textures			west_texture;
 }	t_game;
 
 int		ft_strncmp(const char *s1, const char *s2, size_t n);

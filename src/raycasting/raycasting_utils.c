@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:11:08 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/29 11:20:27 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/01 18:04:57 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +50,14 @@ int	init_mlx(t_game *game)
 			WIN_WIDTH, WIN_HEIGHT, "cub3d");
 	if (!game->win)
 		return (0);
-	game->img.mlx_img = mlx_new_image(game->mlx,
+	game->img.img_ptr = mlx_new_image(game->mlx,
 			WIN_WIDTH, WIN_HEIGHT);
-	if (!game->img.mlx_img)
+	if (!game->img.img_ptr)
 		return (0);
-	game->img.addr = mlx_get_data_addr(game->img.mlx_img,
+	game->img.addr = mlx_get_data_addr(game->img.img_ptr,
 			&game->img.bits_per_pixel, &game->img.line_len, &game->img.endian);
+	if (!game->img.addr)
+		return (0);
 	return (1);
 }
 
