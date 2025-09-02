@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:20 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/02 14:16:36 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/02 17:40:56 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,9 +72,10 @@ void	draw_walls(t_game *game, int i)
 	int				texture_y;
 	double			offset;
 	t_textures		texture;
-	int				distance_from_top;
-	double			scale;
 	unsigned int	color;
+	double			y_step;
+	double			texture_pos;
+	double			true_wall_top;
 
 	if (game->raycast.ray[i].hit_v_or_h == 1)
 		offset = fmod(game->raycast.ray[i].wall_hit_x, TILE_SIZE);
@@ -83,14 +84,23 @@ void	draw_walls(t_game *game, int i)
 	texture_x = (int)(offset * texture.width / TILE_SIZE);
 	// flip
 	texture = get_texture(game, i);
-	y = game->raycast.wallTopPixel;
-	while (y < game->raycast.wallBottomPixel)
+	y_step = (double)texture.height / game->raycast.ray[i].projected_wall_height;
+	// printf("texture.height: %d\n", texture.height);
+	true_wall_top = (WIN_HEIGHT / 2.0) - (game->raycast.ray[i].projected_wall_height / 2.0);
+	texture_pos = (game->raycast.ray[i].wallTopPixel - true_wall_top) * y_step;  
+	y = game->raycast.ray[i].wallTopPixel;
+	int k = 0;
+	while (y < game->raycast.ray[i].wallBottomPixel)
 	{
-		distance_from_top = y - game->raycast.wallTopPixel;
-		scale = (double)texture.height / game->raycast.ray[i].projected_wall_height;
-		texture_y = (int)(distance_from_top * scale);
+		// printf("texture.height: %d\n", texture.height);
+		// printf("texture.height: %d | projected_wall_height: %f | y_step: %f | true_wall_top: %f | wallTopPixel: %d | texture_pos: %f\n",texture.height, game->raycast.ray[i].projected_wall_height, y_step, true_wall_top, game->raycast.ray[i].wallTopPixel, texture_pos);
+		texture_y = (int)texture_pos;
 		color = get_color(&texture, texture_x, texture_y);
 		my_mlx_pixel_put(game, i, y, color);
+		texture_pos += y_step;
+		// if (true_wall_top < 0)
+		// 	exit(0);
+		k++;
 		y++;
 	}
 }
@@ -108,14 +118,14 @@ int	render_3d_walls(t_game *game, int i)
 		/ tan(game->raycast.fov / 2);
 	game->raycast.ray[i].projected_wall_height = ((TILE_SIZE
 				/ correct_wall_dist) * dist_to_projection) * 0.5;
-	game->raycast.wallTopPixel = (WIN_HEIGHT / 2)
+	game->raycast.ray[i].wallTopPixel = (WIN_HEIGHT / 2)
 		- (game->raycast.ray[i].projected_wall_height / 2);
-	game->raycast.wallBottomPixel = (WIN_HEIGHT / 2)
+	game->raycast.ray[i].wallBottomPixel = (WIN_HEIGHT / 2)
 		+ (game->raycast.ray[i].projected_wall_height / 2);
-	if (game->raycast.wallTopPixel < 0)
-		game->raycast.wallTopPixel = 0;
-	if (game->raycast.wallBottomPixel > WIN_HEIGHT)
-		game->raycast.wallBottomPixel = WIN_HEIGHT;
+	if (game->raycast.ray[i].wallTopPixel < 0)
+		game->raycast.ray[i].wallTopPixel = 0;
+	if (game->raycast.ray[i].wallBottomPixel > WIN_HEIGHT)
+		game->raycast.ray[i].wallBottomPixel = WIN_HEIGHT;
 	draw_walls(game, i);
 	return (0);
 }

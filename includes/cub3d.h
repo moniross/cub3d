@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/02 14:09:41 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/02 16:22:15 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,8 @@ typedef struct s_ray
 	int		ray_down;
 	int		ray_right;
 	double	projected_wall_height;
+	int		wallTopPixel;
+	int		wallBottomPixel;
 } t_ray;
 
 typedef struct s_raycast
@@ -82,8 +84,6 @@ typedef struct s_raycast
 	double	fov;
 	int		ray_per_col;
 	int		ray_num;
-	int		wallTopPixel;
-	int		wallBottomPixel;
 	t_ray	*ray;
 } t_raycast;
 
