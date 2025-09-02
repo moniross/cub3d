@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/01 14:28:30 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/02 14:09:41 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -190,4 +190,5 @@ int		has_wall_at(t_game *game, double x, double y);
 void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 int		close_window(t_game *game);
 int		is_not_wall(t_game *game, long x, long y);
+void	mlx_cleanup(t_game *game);
 #endif

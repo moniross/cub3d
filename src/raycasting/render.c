@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:20 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/01 18:04:31 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/02 14:16:36 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,8 @@ int	get_color(t_textures *texture, int x, int y)
 	unsigned int		color;
 
 	// printf("x: %d y: %d\n", x, y);
-	// if (x < 0 || x >= texture->width || y < 0 || y >= texture->height)
-	// 	return (0x0);
+	if (x < 0 || x >= texture->width || y < 0 || y >= texture->height)
+		return (0x0);
 	address = texture->texture_img.addr + (y * texture->texture_img.line_len + x * (texture->texture_img.bits_per_pixel / 8));
 	color = *(unsigned int *)address;
 	return (color);
@@ -80,7 +80,7 @@ void	draw_walls(t_game *game, int i)
 		offset = fmod(game->raycast.ray[i].wall_hit_x, TILE_SIZE);
 	else
 		offset = fmod(game->raycast.ray[i].wall_hit_y, TILE_SIZE);
-	texture_x = (int)offset;
+	texture_x = (int)(offset * texture.width / TILE_SIZE);
 	// flip
 	texture = get_texture(game, i);
 	y = game->raycast.wallTopPixel;
@@ -102,8 +102,8 @@ int	render_3d_walls(t_game *game, int i)
 
 	correct_wall_dist = game->raycast.ray[i].distance
 		* cos(game->raycast.ray[i].ray_angle - game->player.rot_angle);
-	if (correct_wall_dist < 0.0001)
-		correct_wall_dist = 0.0001;
+	if (correct_wall_dist < 0.1)
+		correct_wall_dist = 0.1;
 	dist_to_projection = (WIN_WIDTH / 2)
 		/ tan(game->raycast.fov / 2);
 	game->raycast.ray[i].projected_wall_height = ((TILE_SIZE
