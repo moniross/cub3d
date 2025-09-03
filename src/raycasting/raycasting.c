@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/01 18:15:38 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/03 11:51:08 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,40 +67,6 @@ int	convert_to_rgb(int r, int g, int b)
 	return (r << 16 | g << 8 | b << 0);
 }
 
-int	load_texture(void *mlx, char *path, t_textures *texture)
-{
-	// printf("path: %s\n", path);
-	texture->texture_img.img_ptr = mlx_xpm_file_to_image(mlx, path,
-		&texture->width, &texture->height);
-	if (!texture->texture_img.img_ptr)
-	{
-		printf("Error: Failed to load texture file: %s\n", path);
-		return (0);
-	}
-	texture->texture_img.addr = mlx_get_data_addr(texture->texture_img.img_ptr,
-		&texture->texture_img.bits_per_pixel, &texture->texture_img.line_len,
-		&texture->texture_img.endian);
-	if (!texture->texture_img.addr)
-	{
-		printf("Error: Failed to get img address of: %s\n", path);
-		return (0);
-	}
-	return (1);
-}
-
-int	load_all_textures(t_game *game)
-{
-	if (!load_texture(game->mlx, game->textures->north, &game->north_texture))
-		return (0);
-	if (!load_texture(game->mlx, game->textures->south, &game->south_texture))
-		return (0);
-	if (!load_texture(game->mlx, game->textures->east, &game->east_texture))
-		return (0);
-	if (!load_texture(game->mlx, game->textures->west, &game->west_texture))
-		return (0);
-	return (1);
-}
-
 int	ray_casting(t_game *game)
 {
 	game->floor_color = convert_to_rgb(game->rgb->floor[0],
@@ -110,10 +76,7 @@ int	ray_casting(t_game *game)
 	init_player(game);
 	init_rays(game);
 	if (!init_mlx(game))
-	{
-		printf("Error: initializing the game\n");
-		return (1);
-	}
+		return (printf("Error: initializing the game\n"), 1);
 	if (!load_all_textures(game))
 	{
 		mlx_destroy_image(game->mlx, game->img.img_ptr);

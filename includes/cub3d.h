@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/02 16:22:15 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/03 11:57:53 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,9 @@ typedef struct s_textures
 	int				width;
 	int				height;
 	t_img			texture_img;
+	int				texture_x;
+	int				texture_y;
+	double			y_step;;
 }	t_textures;
 
 typedef struct s_rgb
@@ -187,8 +190,15 @@ int		h_intersection(t_game *game, int i);
 int		v_intersection(t_game *game, int i);
 double	points_distance(double x1, double y1, double x2, double y2);
 int		has_wall_at(t_game *game, double x, double y);
-void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 int		close_window(t_game *game);
 int		is_not_wall(t_game *game, long x, long y);
 void	mlx_cleanup(t_game *game);
+
+// textures
+int			load_all_textures(t_game *game);
+void		draw_walls(t_game *game, int i);
+t_textures	get_texture(t_game *game, int i);
+int			get_texture_x(t_game *game, int i, t_textures *texture);
+int			get_color(t_textures *texture, int x, int y);
+void	my_mlx_pixel_put(t_game *game, int x, int y, int color);
 #endif

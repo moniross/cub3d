@@ -12,13 +12,13 @@ SRC = \
 	src/helper_functions/ft_substr.c \
 	src/helper_functions/ft_atoi.c \
 	src/helper_functions/ft_split.c \
-	src/parsing_textures/parse_file_configue.c \
-	src/parsing_textures/parser.c \
-	src/parsing_textures/init_struct.c \
-	src/parsing_textures/parse_rgb.c \
-	src/parsing_textures/fill_map.c \
-	src/parsing_textures/check_errors.c \
-	src/parsing_textures/pos_player.c \
+	src/parsing/parse_file_configue.c \
+	src/parsing/parser.c \
+	src/parsing/init_struct.c \
+	src/parsing/parse_rgb.c \
+	src/parsing/fill_map.c \
+	src/parsing/check_errors.c \
+	src/parsing/pos_player.c \
 	src/raycasting/raycasting.c \
 	src/raycasting/raycasting_utils.c \
 	src/raycasting/player.c \
@@ -26,7 +26,8 @@ SRC = \
 	src/raycasting/h_intersection.c \
 	src/raycasting/v_intersection.c \
 	src/raycasting/keys_hook.c \
-	src/raycasting/check_walls.c
+	src/raycasting/check_walls.c \
+	src/textures/textures.c
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
 FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
