@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/03 11:57:53 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/08 11:45:56 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,6 @@ typedef struct s_player
 {
 	double	pos_x;
 	double	pos_y;
-	int		dir_x;
-	int		dir_y;
 	int		turn_dir;
 	int		walk_dir;
 	int		move_left_right;
@@ -82,7 +80,6 @@ typedef struct s_ray
 typedef struct s_raycast
 {
 	double	fov;
-	int		ray_per_col;
 	int		ray_num;
 	t_ray	*ray;
 } t_raycast;

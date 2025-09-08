@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:20 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/03 11:56:39 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/08 17:41:56 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,10 @@ int	render_game(t_game *game)
 
 	update_player(game);
 	if (cast_rays(game))
+	{
+		mlx_cleanup(game);
 		return (1);
+	}
 	render_ceiling_floor(game);
 	i = 0;
 	while (i < game->raycast.ray_num)

@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 17:11:08 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/01 18:04:57 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/08 11:54:14 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,7 @@
 
 void	init_rays(t_game *game)
 {
-	game->raycast.ray_per_col = 1;
-	game->raycast.ray_num = WIN_WIDTH / game->raycast.ray_per_col;
+	game->raycast.ray_num = WIN_WIDTH;
 	game->raycast.fov = 60 * (M_PI / 180);
 	game->raycast.ray = NULL;
 }
@@ -57,7 +56,10 @@ int	init_mlx(t_game *game)
 	game->img.addr = mlx_get_data_addr(game->img.img_ptr,
 			&game->img.bits_per_pixel, &game->img.line_len, &game->img.endian);
 	if (!game->img.addr)
+	{
+		mlx_destroy_image(game->mlx, game->img.img_ptr);
 		return (0);
+	}
 	return (1);
 }
 

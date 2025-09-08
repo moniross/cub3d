@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:23 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/29 11:08:13 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/08 11:41:41 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,26 +16,18 @@ void	player_direction(t_game *game)
 {
 	if (game->player_position == NORTH)
 	{
-		game->player.dir_x = 0;
-		game->player.dir_y = -1;
 		game->player.rot_angle = (3 * M_PI) / 2;
 	}
 	else if (game->player_position == SOUTH)
 	{
-		game->player.dir_x = 0;
-		game->player.dir_y = 1;
 		game->player.rot_angle = M_PI / 2;
 	}
 	else if (game->player_position == EAST)
 	{
-		game->player.dir_x = 1;
-		game->player.dir_y = 0;
 		game->player.rot_angle = 0;
 	}
 	else if (game->player_position == WEST)
 	{
-		game->player.dir_x = -1;
-		game->player.dir_y = 0;
 		game->player.rot_angle = M_PI;
 	}
 }
