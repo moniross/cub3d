@@ -30,7 +30,7 @@ SRC = \
 	src/textures/textures.c
 OBJ = $(SRC:.c=.o)
 HEADER = includes/cub3d.h
-FLAGS = -Wall -Wextra -Werror -g -fsanitize=address
+FLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
 LFLAGS = -lmlx -framework OpenGL -framework AppKit
 
 all: $(NAME)

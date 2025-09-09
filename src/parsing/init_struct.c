@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_struct.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/22 11:22:32 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/09/01 18:15:01 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/09 16:01:27 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,8 +105,6 @@ void	free_game(t_game *game)
 				free_map(game->map->map, 0);
 			free(game->textures);
 		}
-		if (game->raycast.ray)
-			free(game->raycast.ray);
 		free_map(game->file, 0);
 		free(game->rgb);
 		free(game->map);

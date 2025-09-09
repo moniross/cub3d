@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   keys_hook.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:57:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/01 18:18:04 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/09 16:18:56 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ int	key_press_hook(int keycode, t_game *game)
 	{
 		mlx_cleanup(game);
 		free_game(game);
+		if (game->raycast.ray)
+			free(game->raycast.ray);
 		exit(0);
 	}
 	else if (keycode == 13)
@@ -50,5 +52,7 @@ int	close_window(t_game *game)
 {
 	mlx_cleanup(game);
 	free_game(game);
+	if (game->raycast.ray)
+		free(game->raycast.ray);
 	exit(0);
 }

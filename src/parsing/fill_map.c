@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   fill_map.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/24 13:05:41 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/09 16:13:55 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ int	creat_map(t_game *game, int *i, int j)
 	if (game->map->height_map == 0)
 		return (1);
 	game->map->map = malloc(sizeof(char *) * \
-(game->map->height_map + 1));
+		(game->map->height_map + 1));
 	if (!game->map->map)
 		return (1);
 	if (fill_all_map(game, i))

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_file_configue.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 09:23:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/09 16:14:13 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ int	check_error(t_game *game)
 game->textures->north == NULL || game->textures->south == NULL)
 		return (printf("Error\n"), 1);
 	if ((game->textures->n_north != 1) || (game->textures->n_south != 1) || \
-(game->textures->n_west != 1) || (game->textures->n_east != 1))
+		(game->textures->n_west != 1) || (game->textures->n_east != 1))
 		return (printf("Error\n"), 1);
 	if (!game->rgb->ceiling || game->rgb->n_ceiling != 1)
 		return (printf("Error\n"), 1);

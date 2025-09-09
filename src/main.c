@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:39:54 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/08/27 16:30:09 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/09 16:15:51 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,6 @@ game->rgb->floor[1], game->rgb->floor[2]);
 		printf("%s\n", game->map->map[k]);
 		k++;
 	}
-	printf("pos x: %d\npos y: %d\n", game->map->pos_x, game->map->pos_y);
 	if (game->player_position == NORTH)
 		printf("player position is NORTH\n");
 	if (game->player_position == SOUTH)
@@ -53,10 +52,16 @@ game->rgb->floor[1], game->rgb->floor[2]);
 		printf("player position is WEST\n");
 }
 
+void	f(void)
+{
+	system("leaks cub3D");
+}
+
 int	main(int ac, char **av)
 {
 	t_game	*game;
 
+	atexit(f);
 	if (ac != 2 || check_ext(av[1], ".cub") == 1)
 		return (printf("Error\n"), exit(1), 1);
 	game = init_game();
@@ -70,5 +75,7 @@ int	main(int ac, char **av)
 	print_file_data(game);
 	ray_casting(game);
 	free_game(game);
+	if (game->raycast.ray)
+		free(game->raycast.ray);
 	return (0);
 }

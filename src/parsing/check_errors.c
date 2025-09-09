@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_errors.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:00:58 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/08/28 11:38:06 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/09 16:13:27 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,11 @@ int	cheek_elem(char **map)
 		while (map[i][j])
 		{
 			if (map[i][j] != '0' && map[i][j] != '1' \
-&& map[i][j] != 'E' && map[i][j] != 'N' \
-&& map[i][j] != 'S' && map[i][j] != 'W' && map[i][j] != ' ')
+				&& map[i][j] != 'E' && map[i][j] != 'N' \
+				&& map[i][j] != 'S' && map[i][j] != 'W' && map[i][j] != ' ')
 				return (1);
 			else if (map[i][j] == 'E' || map[i][j] == 'N' \
-|| map[i][j] == 'S' || map[i][j] == 'W')
+				|| map[i][j] == 'S' || map[i][j] == 'W')
 				player_count++;
 			j++;
 		}
@@ -72,7 +72,7 @@ int	cheek_walls(char **map, int lines)
 	{
 		row = count_row(map[i]);
 		if ((map[i][0] != '1' && map[i][0] != ' ') || \
-(map[i][row - 1] != '1' && map[i][row - 1] != ' '))
+			(map[i][row - 1] != '1' && map[i][row - 1] != ' '))
 			return (1);
 		i++;
 	}
