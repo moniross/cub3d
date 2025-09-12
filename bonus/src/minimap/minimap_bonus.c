@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 11:11:24 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/11 18:06:42 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/12 18:13:18 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	render_player(t_game *game, int x, int y, int color)
 {
 	int	i;
 	int	j;
-	
+
 	j = -2;
 	while (j <= 2)
 	{
@@ -63,8 +63,13 @@ void	render_minimap(t_game *game)
 				render_square(game, x, y, 0x470005);
 			if (game->map->map[y][x] == '0')
 				render_square(game, x, y, 0xCFC102);
-			if (game->map->map[y][x] == 'N' || game->map->map[y][x] == 'S' || game->map->map[y][x] == 'E' || game->map->map[y][x] == 'W')
+			if (game->map->map[y][x] == 'N'
+				|| game->map->map[y][x] == 'S'
+				|| game->map->map[y][x] == 'E'
+				|| game->map->map[y][x] == 'W')
+			{
 				render_square(game, x, y, 0xCFC102);
+			}
 			x++;
 		}
 		y++;

@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:23 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/11 17:39:22 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/12 18:10:31 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,6 @@ void	move_player(t_game *game)
 		move_step = game->player.walk_dir * game->player.move_speed;
 		new_x = game->player.pos_x + cos(game->player.rot_angle) * move_step;
 		new_y = game->player.pos_y + sin(game->player.rot_angle) * move_step;
-		// printf("x= %f y=%f\n", new_x, new_y);
 		update_position(game, new_x, new_y);
 	}
 	if (game->player.move_left_right == 1 || game->player.move_left_right == -1)
