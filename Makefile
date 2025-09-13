@@ -67,7 +67,7 @@ OBJ_BONUS = $(SRC_BONUS:.c=.o)
 HEADER_BONUS = bonus/includes/cub3d_bonus.h
 INC_BONUS = -Ibonus/includes
 
-FLAGS = -Wall -Wextra -Werror -g #-fsanitize=address
+FLAGS = -Wall -Wextra -Werror
 LFLAGS = -lmlx -framework OpenGL -framework AppKit
 
 all: $(NAME)

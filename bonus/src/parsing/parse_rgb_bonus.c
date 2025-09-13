@@ -6,7 +6,7 @@
 /*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/22 11:51:43 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/09/09 10:31:53 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/13 14:52:02 by mofouzi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ char	*get_rgb_line(char *line, int start)
 	{
 		free(line);
 		free(rgb_line);
-		return (printf("Error 6\n"), NULL);
+		return (printf("Error\n"), NULL);
 	}
 	return (rgb_line);
 }
