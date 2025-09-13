@@ -6,7 +6,11 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 16:29:02 by mofouzi           #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2025/09/13 11:08:28 by aelbouz          ###   ########.fr       */
+=======
+/*   Updated: 2025/09/12 18:08:29 by mofouzi          ###   ########.fr       */
+>>>>>>> b65e9a2e5bba742ce93c1032656a18aaea5f4c62
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +46,7 @@ int	cast_rays(t_game *game)
 	game->raycast.ray = malloc(sizeof(t_ray) * game->raycast.ray_num);
 	if (!game->raycast.ray)
 	{
-		printf("Memory allocation failed\n");
+		printf("Error\n");
 		return (1);
 	}
 	i = 0;
@@ -76,7 +80,7 @@ int	ray_casting(t_game *game)
 	init_player(game);
 	init_rays(game);
 	if (!init_mlx(game))
-		return (printf("Error: initializing the game\n"), 1);
+		return (printf("Error\n"), 1);
 	if (!load_all_textures(game))
 	{
 		mlx_destroy_image(game->mlx, game->img.img_ptr);
