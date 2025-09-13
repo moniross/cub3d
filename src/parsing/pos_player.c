@@ -6,7 +6,7 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:03:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/09/09 16:18:36 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/09/13 12:10:32 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int	cheek_spaces_1(t_game *game, int i, int j, int width)
 	if (i > 0 && game->map->map[i - 1])
 	{
 		prev_len = count_row(game->map->map[i - 1]);
-		if (j < next_len && game->map->map[i - 1][j] && \
+		if (j < prev_len && game->map->map[i - 1][j] && \
 			game->map->map[i - 1][j] != '1' && game->map->map[i - 1][j] != ' ')
 			return (1);
 	}
@@ -97,18 +97,16 @@ int	cheek_spaces(t_game *game)
 {
 	int	i;
 	int	j;
-	int	width;
 
 	i = 0;
 	while (game->map->map[i])
 	{
 		j = 0;
-		width = count_row(game->map->map[i]);
 		while (game->map->map[i][j])
 		{
 			if (game->map->map[i][j] == ' ')
 			{
-				if (cheek_spaces_1(game, i, j, width) == 1)
+				if (cheek_spaces_1(game, i, j, game->map->width) == 1)
 					return (1);
 			}
 			j++;

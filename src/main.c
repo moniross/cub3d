@@ -6,7 +6,7 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:39:54 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/09 16:15:51 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/09/13 12:08:05 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ game->rgb->floor[1], game->rgb->floor[2]);
 	printf("map:\n");
 	while (game->map->map[k])
 	{
-		printf("%s\n", game->map->map[k]);
+		printf("|%s|\n", game->map->map[k]);
 		k++;
 	}
 	if (game->player_position == NORTH)
@@ -77,5 +77,6 @@ int	main(int ac, char **av)
 	free_game(game);
 	if (game->raycast.ray)
 		free(game->raycast.ray);
+	free(game);
 	return (0);
 }

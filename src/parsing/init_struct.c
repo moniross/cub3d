@@ -6,12 +6,11 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/22 11:22:32 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/09/09 16:01:27 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/09/13 12:06:07 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
-#include <stdlib.h>
 
 t_game	*allocate_game(void)
 {
@@ -108,6 +107,5 @@ void	free_game(t_game *game)
 		free_map(game->file, 0);
 		free(game->rgb);
 		free(game->map);
-		free(game);
 	}
 }

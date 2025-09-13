@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   textures.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/03 11:50:48 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/03 11:56:01 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/13 08:41:51 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	load_texture(void *mlx, char *path, t_textures *texture)
 			&texture->width, &texture->height);
 	if (!texture->texture_img.img_ptr)
 	{
-		printf("Error: Failed to load texture file: %s\n", path);
+		printf("Error\n");
 		return (0);
 	}
 	texture->texture_img.addr = mlx_get_data_addr(texture->texture_img.img_ptr,
@@ -28,7 +28,7 @@ int	load_texture(void *mlx, char *path, t_textures *texture)
 	if (!texture->texture_img.addr)
 	{
 		mlx_destroy_image(mlx, texture->texture_img.img_ptr);
-		printf("Error: Failed to get img address of: %s\n", path);
+		printf("Error\n");
 		return (0);
 	}
 	return (1);

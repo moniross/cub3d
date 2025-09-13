@@ -6,7 +6,7 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/09 16:09:18 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/09/13 11:30:42 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,7 @@ typedef struct s_map
 	int				index_end_map;
 	int				pos_x;
 	int				pos_y;
+	int				width;
 }	t_map;
 
 typedef enum e_player_position
@@ -198,4 +199,5 @@ t_textures	get_texture(t_game *game, int i);
 int			get_texture_x(t_game *game, int i, t_textures *texture);
 int			get_color(t_textures *texture, int x, int y);
 void		my_mlx_pixel_put(t_game *game, int x, int y, int color);
+int			coun_max_line(char	**map);
 #endif

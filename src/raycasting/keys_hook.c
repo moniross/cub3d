@@ -6,7 +6,7 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:57:02 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/09 16:18:56 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/09/13 12:09:07 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int	key_press_hook(int keycode, t_game *game)
 		free_game(game);
 		if (game->raycast.ray)
 			free(game->raycast.ray);
+		free(game);
 		exit(0);
 	}
 	else if (keycode == 13)
@@ -54,5 +55,6 @@ int	close_window(t_game *game)
 	free_game(game);
 	if (game->raycast.ray)
 		free(game->raycast.ray);
+	free(game);
 	exit(0);
 }
