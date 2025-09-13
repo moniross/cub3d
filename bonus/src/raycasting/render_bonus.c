@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/23 16:58:20 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/09 12:04:47 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/13 14:12:16 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,10 @@ void	draw_walls(t_game *game, int i)
 		/ game->raycast.ray[i].projected_wall_height;
 	true_wall_top = (WIN_HEIGHT / 2.0)
 		- (game->raycast.ray[i].projected_wall_height / 2.0);
-	texture_pos = (game->raycast.ray[i].wallTopPixel - true_wall_top)
+	texture_pos = (game->raycast.ray[i].walltoppixel - true_wall_top)
 		* texture.y_step;
-	y = game->raycast.ray[i].wallTopPixel;
-	while (y < game->raycast.ray[i].wallBottomPixel)
+	y = game->raycast.ray[i].walltoppixel;
+	while (y < game->raycast.ray[i].wallbottompixel)
 	{
 		texture.texture_y = (int)texture_pos;
 		color = get_color(&texture, texture.texture_x, texture.texture_y);
@@ -73,14 +73,14 @@ int	render_3d_walls(t_game *game, int i)
 		/ tan(game->raycast.fov / 2);
 	game->raycast.ray[i].projected_wall_height = ((TILE_SIZE
 				/ correct_wall_dist) * dist_to_projection) * 0.5;
-	game->raycast.ray[i].wallTopPixel = (WIN_HEIGHT / 2)
+	game->raycast.ray[i].walltoppixel = (WIN_HEIGHT / 2)
 		- (game->raycast.ray[i].projected_wall_height / 2);
-	game->raycast.ray[i].wallBottomPixel = (WIN_HEIGHT / 2)
+	game->raycast.ray[i].wallbottompixel = (WIN_HEIGHT / 2)
 		+ (game->raycast.ray[i].projected_wall_height / 2);
-	if (game->raycast.ray[i].wallTopPixel < 0)
-		game->raycast.ray[i].wallTopPixel = 0;
-	if (game->raycast.ray[i].wallBottomPixel > WIN_HEIGHT)
-		game->raycast.ray[i].wallBottomPixel = WIN_HEIGHT;
+	if (game->raycast.ray[i].walltoppixel < 0)
+		game->raycast.ray[i].walltoppixel = 0;
+	if (game->raycast.ray[i].wallbottompixel > WIN_HEIGHT)
+		game->raycast.ray[i].wallbottompixel = WIN_HEIGHT;
 	draw_walls(game, i);
 	return (0);
 }

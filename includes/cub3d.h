@@ -6,7 +6,7 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/18 16:54:55 by mofouzi           #+#    #+#             */
-/*   Updated: 2025/09/13 11:30:42 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/09/13 14:14:28 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,6 +173,7 @@ int			count_row(char *line);
 int			is_map_valide(t_game *game);
 void		pos_player(t_game *game);
 int			cheek_spaces(t_game *game);
+int			coun_max_line(char	**map);
 
 // raycasting
 int			ray_casting(t_game *game);
@@ -191,7 +192,6 @@ int			has_wall_at(t_game *game, double x, double y);
 int			close_window(t_game *game);
 int			is_not_wall(t_game *game, long x, long y);
 void		mlx_cleanup(t_game *game);
-
 // textures
 int			load_all_textures(t_game *game);
 void		draw_walls(t_game *game, int i);

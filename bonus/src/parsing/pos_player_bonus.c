@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pos_player_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mofouzi <mofouzi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:03:15 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/09/11 17:30:54 by mofouzi          ###   ########.fr       */
+/*   Updated: 2025/09/13 14:18:42 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,32 +19,24 @@ void	update_pos_player(t_game *game, int i, int j, char pos)
 		game->player_position = NORTH;
 		game->map->pos_x = j * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = i * TILE_SIZE + TILE_SIZE / 2;
-		printf("player i: %d\n", i);
-		printf("player j: %d\n", j);
 	}
 	else if (pos == 'S')
 	{
 		game->player_position = SOUTH;
 		game->map->pos_x = j * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = i * TILE_SIZE + TILE_SIZE / 2;
-		printf("player i: %d\n", i);
-		printf("player j: %d\n", j);
 	}
 	else if (pos == 'E')
 	{
 		game->player_position = EAST;
 		game->map->pos_x = j * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = i * TILE_SIZE + TILE_SIZE / 2;
-		printf("player i: %d\n", i);
-		printf("player j: %d\n", j);
 	}
 	else if (pos == 'W')
 	{
 		game->player_position = WEST;
 		game->map->pos_x = j * TILE_SIZE + TILE_SIZE / 2;
 		game->map->pos_y = i * TILE_SIZE + TILE_SIZE / 2;
-		printf("player i: %d\n", i);
-		printf("player j: %d\n", j);
 	}
 }
 
@@ -79,13 +71,13 @@ int	cheek_spaces_1(t_game *game, int i, int j, int width)
 game->map->map[i + 1][j] != '1' && game->map->map[i + 1][j] != ' ')
 		return (1);
 	if (i > 0 && game->map->map[i - 1][j] \
-&& game->map->map[i - 1][j] != '1' && game->map->map[i - 1][j] != ' ')
+		&& game->map->map[i - 1][j] != '1' && game->map->map[i - 1][j] != ' ')
 		return (1);
 	if (j < width - 1 && game->map->map[i][j + 1] && \
 game->map->map[i][j + 1] != '1' && game->map->map[i][j + 1] != ' ')
 		return (1);
 	if (j > 0 && game->map->map[i][j - 1] && game->map->map[i][j - 1] != '1' \
-&& game->map->map[i][j - 1] != ' ')
+		&& game->map->map[i][j - 1] != ' ')
 		return (1);
 	return (0);
 }
@@ -113,4 +105,23 @@ int	cheek_spaces(t_game *game)
 		i++;
 	}
 	return (0);
+}
+
+int	coun_max_line(char	**map)
+{
+	int	i;
+	int	max;
+	int	len;
+
+	i = 0;
+	max = 0;
+	len = 0;
+	while (map[i])
+	{
+		len = count_row(map[i]);
+		if (len > max)
+			max = len;
+		i++;
+	}
+	return (max);
 }

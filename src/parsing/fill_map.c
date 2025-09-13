@@ -6,7 +6,7 @@
 /*   By: aelbouz <aelbouz@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/24 13:05:41 by abdelhamid        #+#    #+#             */
-/*   Updated: 2025/09/13 11:22:06 by aelbouz          ###   ########.fr       */
+/*   Updated: 2025/09/13 14:13:43 by aelbouz          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,25 +37,6 @@ line[j] == 'W' || line[j] == '1' || line[j] == '0' || line[j] == ' '))
 	return (k);
 }
 
-int	coun_max_line(char	**map)
-{
-	int	i;
-	int	max;
-	int	len;
-
-	i = 0;
-	max = 0;
-	len = 0;
-	while (map[i])
-	{
-		len = count_row(map[i]);
-		if (len > max)
-			max = len;
-		i++;
-	}
-	return (max);
-}
-
 char	*fill_lines_map(char *line, int width)
 {
 	int		j;
@@ -67,12 +48,10 @@ char	*fill_lines_map(char *line, int width)
 	map = malloc(sizeof(char) * (width + 1));
 	if (!map)
 		return (NULL);
-	while (line[i] && (line[i] == '\t' || line[i] == '\n' || line[i] == ' '))
-		i++;
 	while (line[i] && (line[i] == 'E' || line[i] == 'N' || line[i] == 'S' || \
 line[i] == 'W' || line[i] == '1' || line[i] == '0' || line[i] == ' '))
 		map[j++] = line[i++];
-	if (j < width)
+	while (j < width)
 	{
 		map[j] = ' ';
 		j++;
